@@ -620,3 +620,27 @@ p.sub {
 }
 /* Authentication control in the top-right corner */
 #authBtn { min-width: 86px; }
+
+/* Responsive layout */
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.top>div,.test>div{min-width:0}
+.test h3,h1,.modalhead h2,.htmltest-bar b{overflow-wrap:anywhere}
+.htmltest{bottom:auto;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.htmltest iframe{min-height:0}
+.modalbox{max-height:92vh;max-height:92dvh}
+@media(pointer:coarse){button{min-height:44px}}
+@media(max-width:760px){
+.top .actions{display:grid;grid-template-columns:1fr 1fr}
+.actions #addTestBtn{grid-column:1/-1;order:-1}
+#addSubjectBtn{width:100%;margin-top:15px}
+.test{display:block}
+.test .right{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));margin-top:14px}
+.test .right .primary{grid-column:1/-1}
+}
+@media(max-width:600px){
+.modal{place-items:end stretch;padding:0}
+.modalbox{width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.modalfoot button{flex:1}
+.field input,.field textarea,.field select{font-size:16px}
+.field textarea{min-height:150px}
+}
