@@ -425,6 +425,31 @@
         #toggle {
             background: #fff
         }
+    
+        /* Small screens */
+        #text,.sol { overflow-wrap: anywhere }
+        @media(max-width:600px) {
+            header, .bar, .foot { padding: 8px 10px; gap: 6px }
+            header>span:first-child { width: 100%; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+            header button, .foot button { padding: 7px 10px; font-size: 14px }
+            #full { display: none }
+            .sec b { padding: 3px 12px }
+            #text { padding: 12px 12px 28px }
+            #text label { padding: 10px 12px; gap: 10px }
+            .foot>span { display: flex; flex: 1 1 100%; gap: 6px }
+            .foot>span button { flex: 1 }
+            .foot>.go { flex: 1 }
+            #toggle { padding: 18px 3px }
+            #setup { padding: 12px 8px }
+            #setup>div { padding: 16px }
+            table.sum { display: block; overflow-x: auto }
+        }
+
+        @media(max-height:500px) {
+            header, .bar, .foot { padding-top: 5px; padding-bottom: 5px }
+            aside { overflow: auto }
+            .grid { flex: none; overflow: visible }
+        }
     </style>
 </head>
 
