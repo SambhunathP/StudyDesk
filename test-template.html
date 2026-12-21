@@ -643,6 +643,22 @@ html,body{overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;height:auto}
 .wrap,main,#q{min-height:0}
 #q{overscroll-behavior:contain}
+/* compact phone test screen */
+@media(max-width:800px){
+  header #time{white-space:nowrap}
+  .tb{padding:0 5px}
+  .sec{padding:5px 12px}
+  .sec b{padding:3px 14px}
+  #q>.bar{position:sticky;top:0;z-index:2;background:var(--bg);flex-wrap:nowrap;white-space:nowrap;font-size:13px;gap:8px;padding:8px 12px}
+  #text{padding:10px 14px 76px}
+  #text label{padding:10px 12px;margin:8px 0;align-items:center}
+  .foot{justify-content:space-between;padding:8px;gap:6px}
+  .foot button{white-space:nowrap;font-size:13px;line-height:20px;padding:9px 10px}
+  #mark,#clear{font-size:0!important}
+  #mark::after{content:'Mark for Review';font-size:13px}
+  #clear::after{content:'Clear';font-size:13px}
+  #toggle{bottom:68px;width:44px;height:44px}
+}
 </style>
 <dialog id="pz"><p>Are you sure you want to pause the test?</p><button id="no">No</button> <button class="go" id="stop">Yes</button></dialog>
 <div id="paused" hidden><h2>Test paused</h2><button class="go" id="resume">Resume test</button></div>
