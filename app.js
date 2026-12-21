@@ -350,6 +350,18 @@ function showHistory(id) {
     p.className = 'panel';
     p.style.margin = '9px 0';
     p.innerHTML = `<b>Attempt ${rows.length - i}</b> · ${new Date(a.completedAt).toLocaleString()}<div class="meta">Score: <b>${Number(a.score).toFixed(2)}</b> · Correct: ${a.correct} · Incorrect: ${a.incorrect} · Skipped: ${a.skipped} · Time: ${a.timeTaken} min</div>`;
+    const view = document.createElement('button');
+    view.textContent = 'Analysis';
+    view.className = 'primary';
+    view.style.cssText = 'float:right;margin:4px 0 0 12px';
+    view.onclick = () => {
+      if (a.answers?.length !== t.questions.length)
+        return alert('The questions were changed after this attempt, so it cannot be analysed.');
+      closeModal();
+      document.documentElement.requestFullscreen?.().catch(() => {});
+      openStyledTest(t, a);
+    };
+    p.prepend(view);
     body.append(p);
   });
   showModal('Attempt history — ' + t.title, body, () => closeModal(), 'Close');
@@ -590,10 +602,11 @@ function openHtmlTest(t) {
   return frame;
 }
 
-async function openStyledTest(t) {
+async function openStyledTest(t, past) {
   const res = await fetch('test-template.html');
   if (!res.ok) return alert('test-template.html is missing from the website folder.');
   const config = JSON.stringify({
+    review: past ? { answers: past.answers, times: past.times || null } : null,
     title: t.title,
     duration: t.duration,
     positive: t.positive,
@@ -611,7 +624,7 @@ async function openStyledTest(t) {
     if (e.source !== frame.contentWindow) return;
     if (e.data?.studydeskClose) return bar.querySelector('button').click();
     if (!e.data?.studydesk) return;
-    const { answers, minutes } = e.data;
+    const { answers, minutes, times } = e.data;
     let correct = 0,
       incorrect = 0,
       skipped = 0;
@@ -630,6 +643,7 @@ async function openStyledTest(t) {
       incorrect,
       skipped,
       timeTaken: minutes,
+      times,
       answers,
     };
     localData.attempts = [...allAttempts(), attempt];
