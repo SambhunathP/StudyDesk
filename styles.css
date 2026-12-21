@@ -657,3 +657,8 @@ p.sub {
   .modalbox { padding: 16px; }
   .field input, .field textarea { font-size: 16px; }
 }
+
+/* Stop the page behind an open test from scrolling */
+html:has(.htmltest) { overflow: hidden; }
+.htmltest { width: 100%; height: 100vh; height: 100dvh; overscroll-behavior: none; }
+.htmltest iframe { min-height: 0; }
