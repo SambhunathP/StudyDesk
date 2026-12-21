@@ -603,7 +603,7 @@ function openHtmlTest(t) {
 }
 
 async function openStyledTest(t, past) {
-  const res = await fetch('test-template.html');
+  const res = await fetch('test-template.html', { cache: 'no-cache' });
   if (!res.ok) return alert('test-template.html is missing from the website folder.');
   const config = JSON.stringify({
     review: past ? { answers: past.answers, times: past.times || null } : null,
