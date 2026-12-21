@@ -644,3 +644,16 @@ p.sub {
 .field input,.field textarea,.field select{font-size:16px}
 .field textarea{min-height:150px}
 }
+
+/* Phone layout */
+@media (max-width: 560px) {
+  header { height: 60px; gap: 8px; padding: 0 12px; }
+  h1 { font-size: 24px; }
+  .top .actions, .top > button { width: 100%; margin-top: 12px; }
+  .top .actions button { flex: 1; }
+  .test .right { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .test .right button { min-height: 42px; }
+  .modal { padding: 8px; }
+  .modalbox { padding: 16px; }
+  .field input, .field textarea { font-size: 16px; }
+}
