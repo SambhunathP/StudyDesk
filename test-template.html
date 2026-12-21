@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Government Schemes, Policies & Initiatives - 100 MCQ Mock Test</title>
+    <meta name="claude:search"
+        content="A practice exam screen in computer-based test style, where you paste your own questions. You answer, mark for review, jump with a side question palette, and see your score. It has a countdown timer and negative marking.">
+    <style>
+        :root {
+            --bg: #fff;
+            --soft: #f3f5f7;
+            --side: #e3f0f7;
+            --head: #c2deec;
+            --ink: #222b33;
+            --line: #d5dbe0;
+            --main: #1b6a85;
+            --act: #14a8c9;
+            --light: #b5d6f5;
+            --ok: #1f9d55;
+            --no: #c0392b;
+            --mk: #8e4bb0;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #151a1f;
+                --soft: #1d242b;
+                --side: #182833;
+                --head: #22404f;
+                --ink: #e6ebef;
+                --line: #38434d;
+                --light: #27476a;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #151a1f;
+            --soft: #1d242b;
+            --side: #182833;
+            --head: #22404f;
+            --ink: #e6ebef;
+            --line: #38434d;
+            --light: #27476a;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.5 Roboto, Arial, sans-serif;
+            display: flex;
+            flex-direction: column
+        }
+
+        button {
+            font: inherit;
+            color: var(--ink);
+            background: var(--light);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 8px 14px;
+            cursor: pointer
+        }
+
+        .go {
+            background: var(--act);
+            border-color: var(--act);
+            color: #fff
+        }
+
+        header,
+        .bar,
+        .foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        #time {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            background: var(--soft);
+            padding: 8px 20px
+        }
+
+        .wrap {
+            flex: 1;
+            display: flex;
+            min-height: 0;
+            position: relative
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0
+        }
+
+        #q {
+            flex: 1;
+            overflow: auto
+        }
+
+        #text {
+            padding: 8px 24px
+        }
+
+        .sec {
+            background: var(--soft)
+        }
+
+        .sec b {
+            background: var(--main);
+            color: #fff;
+            padding: 6px 50px;
+            border-radius: 4px
+        }
+
+        label {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            cursor: pointer
+        }
+
+        .foot {
+            background: var(--soft);
+            border-top: 1px solid var(--line)
+        }
+
+        .tag {
+            color: #fff;
+            border-radius: 99px;
+            padding: 2px 12px;
+            font-weight: 700
+        }
+
+        #toggle {
+            align-self: center;
+            background: #333;
+            color: #fff;
+            padding: 24px 6px;
+            border: 0
+        }
+
+        aside {
+            width: 420px;
+            background: var(--side);
+            display: flex;
+            flex-direction: column;
+            min-height: 0
+        }
+
+        .shut aside {
+            display: none
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            padding: 14px 20px;
+            font-size: 14px
+        }
+
+        .grid {
+            flex: 1;
+            overflow: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            padding: 18px 24px;
+            align-content: start
+        }
+
+        .p {
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            border-radius: 3px;
+            padding: 5px 0;
+            min-width: 28px;
+            display: inline-block;
+            text-align: center
+        }
+
+        .a {
+            background: var(--ok);
+            color: #fff;
+            border-radius: 14px 14px 3px 3px
+        }
+
+        .n {
+            background: var(--no);
+            color: #fff;
+            border-radius: 3px 3px 14px 14px
+        }
+
+        .m,
+        .ma {
+            background: var(--mk);
+            color: #fff;
+            border-radius: 50%
+        }
+
+        .ma {
+            box-shadow: 4px -4px 0 -1px var(--ok)
+        }
+
+        .cur {
+            outline: 3px solid var(--act)
+        }
+
+        .ctl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px 24px
+        }
+
+        .ctl .go {
+            grid-column: span 2
+        }
+
+        dialog {
+            background: var(--bg);
+            color: var(--ink);
+            max-width: 640px;
+            max-height: 80%;
+            border: 1px solid var(--line);
+            border-radius: 6px
+        }
+
+        @media(max-width:800px) {
+            aside {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: min(330px, 88%)
+            }
+        }
+
+        .right {
+            background: #1f9d5526
+        }
+
+        .wrong {
+            background: #c0392b26
+        }
+
+        label {
+            padding-left: 10px;
+            border-radius: 6px
+        }
+
+        .p.u {
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        .sol {
+            border-top: 2px solid var(--act);
+            margin-top: 20px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        :root {
+            --side: var(--soft);
+            --head: var(--soft);
+            --light: var(--bg);
+            --main: #2563a8;
+            --act: #2563a8
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6
+        }
+
+        header,
+        .bar,
+        .foot {
+            padding: 12px 24px
+        }
+
+        .sec b {
+            padding: 4px 22px;
+            margin-left: 10px;
+            font-weight: 500
+        }
+
+        button {
+            border-radius: 8px
+        }
+
+        #time {
+            background: none;
+            padding: 0
+        }
+
+        #text {
+            max-width: 820px;
+            padding: 16px 24px 40px
+        }
+
+        #text label {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0
+        }
+
+        #text label:has(:checked) {
+            border-color: var(--act)
+        }
+
+        aside {
+            width: 340px;
+            border-left: 1px solid var(--line)
+        }
+
+        .grid {
+            gap: 10px;
+            padding: 16px 20px
+        }
+
+        .p {
+            border-color: var(--line)
+        }
+
+        .a,
+        .n,
+        .m,
+        .ma {
+            border-color: transparent;
+            border-radius: 6px
+        }
+
+        #toggle {
+            background: var(--soft);
+            color: var(--ink);
+            border: 1px solid var(--line)
+        }
+
+        .sol {
+            border-top: 1px solid var(--line)
+        }
+
+        @media(max-width:800px) {
+            aside {
+                width: min(330px, 88%)
+            }
+        }
+
+        #setup {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            background: var(--soft);
+            overflow: auto;
+            padding: 40px 16px
+        }
+
+        #setup>div {
+            max-width: 640px;
+            margin: auto;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 28px
+        }
+
+        #src {
+            width: 100%;
+            height: 300px;
+            font: inherit;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px
+        }
+
+        #err {
+            color: var(--no)
+        }
+
+        :root:root:root {
+            --bg: #fff;
+            --soft: #fff;
+            --side: #fff;
+            --head: #fff;
+            --ink: #222b33;
+            --line: #e3e7eb;
+            --light: #fff;
+            color-scheme: light
+        }
+
+        #toggle {
+            background: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <header><span>Government Schemes, Policies & Initiatives: 100 MCQ Test</span><span id="time"></span><span><button
+                id="new" hidden>Load questions</button> <button id="quit" onclick="parent.postMessage({studydeskClose:true},'*')">Close test</button> <button id="full">Switch full screen</button> <button id="pause">Pause</button></span></header>
+    <div class="wrap" id="wrap">
+        <main>
+            <div class="bar sec"><span>Sections <b>Test</b></span></div>
+            <div id="q"></div>
+            <div class="foot"><span><button id="mark">Mark for review &amp; next</button> <button id="clear">Clear
+                        response</button></span><button class="go" id="next">Save &amp; next</button></div>
+        </main>
+        <button id="toggle" aria-label="Show or hide question palette">›</button>
+        <aside>
+            <div class="legend" id="legend"></div>
+            <div class="bar" style="background:var(--head)"><b>Section: Test</b></div>
+            <div class="grid" id="grid"></div>
+            <div class="ctl"><button id="paper">Question paper</button><button id="help">Instructions</button><button
+                    class="go" id="sub">Submit test</button></div>
+        </aside>
+    </div>
+    <div id="setup" hidden>
+        <div>
+            <h2>Add your questions</h2>
+            <p>100 questions are preloaded. Press Start test to begin.</p>
+            <textarea id="src" aria-label="Questions" placeholder="Type the question here
+A) First option
+B) Second option
+C) Third option
+D) Fourth option
+Answer: B
+Solution: Why B is correct (optional)"></textarea>
+            <p><label>Or load a text file (.txt): <input type="file" id="file" accept=".txt,text/plain"></label></p>
+            <p id="err" role="alert"></p><button class="go" id="load">Start test</button>
+        </div>
+    </div>
+    <dialog id="dlg">
+        <div id="dt"></div>
+        <form method="dialog"><button>Close</button> <button type="button" class="go" id="yes">Submit now</button>
+        </form>
+    </dialog>
+    <script>
+        const $ = id => document.getElementById(id);
+        const C = __STUDYDESK__;
+        const Q = [];
+        const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        function parse(text) {
+            return text.trim().split(/\n\s*\n/).map((b, i) => {
+                const q = { t: [], o: [], k: -1, ex: '' };
+                for (const l of b.split('\n').map(x => esc(x.trim()))) {
+                    let m;
+                    if (m = l.match(/^answer\s*:\s*([a-d])/i)) q.k = 'abcd'.indexOf(m[1].toLowerCase());
+                    else if (m = l.match(/^solution\s*:\s*(.*)/i)) q.ex = m[1];
+                    else if (q.ex) q.ex += '<br>' + l;
+                    else if (m = l.match(/^[a-d][).]\s*(.*)/i)) q.o.push(m[1]);
+                    else q.t.push(l)
+                }
+                if (!q.t.length || q.o.length < 2 || q.k < 0 || q.k >= q.o.length) throw new Error('Check question ' + (i + 1) + ': it needs text, options and an Answer line.');
+                q.t = q.t.join('<br>'); return q
+            })
+        }
+        let c = 0, done = false, end = 0;
+        const pad = v => String(Math.floor(v)).padStart(2, '0');
+        const st = q => q.mk ? (q.saved !== null ? 'ma' : 'm') : q.saved !== null ? 'a' : q.seen ? 'n' : '';
+        function go(i) { const q = Q[c]; q.pick = q.saved; c = (i + Q.length) % Q.length; draw() }
+        function draw() {
+            if (done) return review(); const q = Q[c];
+            $('q').innerHTML = `<div class="bar"><b>Question No. ${c + 1}</b><span>Marks <span class="tag" style="background:var(--ok)">+${C.positive}</span> <span class="tag" style="background:var(--no)">−${C.negative}</span> &nbsp;Time <span id="qt">${pad(q.sec / 60)}:${pad(q.sec % 60)}</span></span></div><div id="text"><p>${q.t}</p>${q.o.map((o, i) => `<label><input type="radio" name="o" ${q.pick === i ? 'checked' : ''} onchange="Q[c].pick=${i}">${o}</label>`).join('')}</div>`;
+            palette()
+        }
+        function palette() {
+            if (done) return results(); Q[c].seen = true; const n = x => Q.filter(q => st(q) == x).length;
+            $('legend').innerHTML = [['a', 'Answered'], ['m', 'Marked'], ['', 'Not visited'], ['ma', 'Marked and answered'], ['n', 'Not answered']].map(([k, l]) => `<span><span class="p ${k}">${n(k)}</span> ${l}</span>`).join('');
+            const top = $('grid').scrollTop; $('grid').innerHTML = Q.map((q, i) => `<button class="p ${st(q)} ${i == c ? 'cur' : ''}" onclick="go(${i})">${i + 1}</button>`).join(''); $('grid').scrollTop = top
+        }
+        function show(html, confirm) { $('dt').innerHTML = html; $('yes').hidden = !confirm; $('dlg').showModal() }
+        $('next').onclick = () => { Q[c].saved = Q[c].pick; Q[c].mk = false; go(c + 1) };
+        $('mark').onclick = () => { Q[c].saved = Q[c].pick; Q[c].mk = true; go(c + 1) };
+        $('clear').onclick = () => { Q[c].pick = Q[c].saved = null; draw() };
+        $('toggle').onclick = () => { const s = $('wrap').classList.toggle('shut'); $('toggle').textContent = s ? '‹' : '›' };
+        if (!document.fullscreenEnabled) $('full').hidden = true;
+        $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { });
+        $('paper').onclick = () => show('<h3>Question paper</h3>' + Q.map((q, i) => `<p>${i + 1}. ${q.t}</p>`).join(''));
+        $('help').onclick = () => show(`<h3>Instructions</h3><p>${C.duration} minutes. +${C.positive} for correct, −${C.negative} for wrong. An answer counts only after “Save &amp; next” or “Mark for review &amp; next”.</p>`);
+        $('sub').onclick = () => show(`<h3>Submit the test?</h3><p>${Q.filter(q => q.saved === null).length} questions have no saved answer.</p>`, true);
+        let again = false;
+        const res = q => q.saved === null ? 'u' : q.saved === q.k ? 'a' : 'n';
+        const count = k => Q.filter(q => res(q) == k).length;
+        function why(q) { return `<div class="sol"><h3>Solution</h3><p>The correct answer is <b>${q.o[q.k]}</b>.</p>${q.ex ? `<p>${q.ex}</p>` : ''}</div>` }
+        function review() {
+            const q = Q[c], pick = again ? q.re : q.saved, shown = !again || q.re != null, r = res(q);
+            $('q').innerHTML = `<div class="bar"><b>Question No. ${c + 1}</b>${again ? '' : `<span class="tag" style="background:${r == 'a' ? 'var(--ok)' : r == 'n' ? 'var(--no)' : '#777'}">${{ a: 'Correct', n: 'Incorrect', u: 'Unattempted' }[r]}</span>`}<span>You: ${pad(q.sec / 60)}:${pad(q.sec % 60)} &nbsp;Marks ${C.positive}</span></div><div id="text"><p>${q.t}</p>${q.o.map((o, i) => `<label class="${shown && i == q.k ? 'right' : shown && i === pick ? 'wrong' : ''}"><input type="radio" name="o" ${pick === i ? 'checked' : ''} ${again && q.re == null ? '' : 'disabled'} onchange="Q[c].re=${i};draw()">${o}${shown && i == q.k ? ' ✓' : shown && i === pick ? ' ✗' : ''}</label>`).join('')}${shown ? why(q) : ''}</div>`;
+            $('prev').disabled = c == 0; $('next').disabled = c == Q.length - 1; results()
+        }
+        function results() {
+            $('legend').innerHTML = [['a', 'Correct'], ['u', 'Unattempted'], ['n', 'Incorrect']].map(([k, l]) => `<span><span class="p ${k}">${count(k)}</span> ${l}</span>`).join('');
+            const top = $('grid').scrollTop; $('grid').innerHTML = Q.map((q, i) => `<button class="p ${res(q)} ${i == c ? 'cur' : ''}" onclick="go(${i})">${i + 1}</button>`).join(''); $('grid').scrollTop = top
+        }
+        function summary() { show(`<h3>Score: ${(count('a') * C.positive - count('n') * C.negative).toFixed(2)} / ${+(Q.length * C.positive).toFixed(2)}</h3><p>Correct: ${count('a')}. Incorrect: ${count('n')}. Unattempted: ${count('u')}.</p><p><button class="go" onclick="location.reload()">Retake test</button></p>`) }
+        function finish() {
+            done = true; parent.postMessage({ studydesk: true, answers: Q.map(q => q.saved), minutes: Math.round((C.duration * 60000 - Math.max(0, end - Date.now())) / 60000) }, '*'); $('dlg').close(); c = 0;
+            $('time').textContent = 'Solutions'; $('sub').hidden = true; $('help').textContent = 'Summary'; $('help').onclick = summary;
+            document.querySelector('.foot').innerHTML = '<button id="prev">Previous</button><label><input type="checkbox" id="re"> Re-attempt questions</label><button id="next">Next</button>';
+            $('prev').onclick = () => go(c - 1); $('next').onclick = () => go(c + 1);
+            $('re').onchange = e => { again = e.target.checked; Q.forEach(q => q.re = null); draw() };
+            again = true; $('re').checked = true; draw()
+        }
+        $('yes').onclick = finish;
+        function tick() {
+            if (done) return; const l = Math.max(0, Math.round((end - Date.now()) / 1000));
+            $('time').textContent = `Time left ${pad(l / 3600)} : ${pad(l / 60 % 60)} : ${pad(l % 60)}`; if (!l) finish()
+        }
+        setInterval(() => { if (done || !end) return; Q[c].sec++; $('qt').textContent = `${pad(Q[c].sec / 60)}:${pad(Q[c].sec % 60)}`; tick() }, 1000);
+        if (innerWidth < 800) $('toggle').click();
+        function start(list) {
+            Q.push(...list.map(q => Object.assign(q, { pick: null, saved: null, mk: false, seen: false, sec: 0 })));
+            $('setup').hidden = true; end = Date.now() + C.duration * 60000; draw(); tick()
+        }
+        $('file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { $('src').value = t.replace(/\r/g, ''); $('err').textContent = '' }) };
+        $('new').onclick = () => show('<h3>Load new questions?</h3><p>This ends the current test.</p><p><button class="go" onclick="reset()">Load new questions</button></p>');
+        function reset() { try { localStorage.removeItem('mockq') } catch (e) { } location.reload() }
+        $('load').onclick = () => { try { const t = $('src').value, list = parse(t); try { localStorage.setItem('mockq', t) } catch (e) { } start(list) } catch (e) { $('err').textContent = e.message } };
+        document.querySelector('header span').textContent = C.title;
+        start(C.questions.map(q => ({ t: esc(q.text).replace(/\n/g, '<br>'), o: q.options.map(esc), k: q.answer, ex: esc(q.explanation || '').replace(/\n/g, '<br>') })));
+    </script>
+<style>
+.tb{display:inline-block;background:#777;color:#fff;border-radius:3px;padding:0 7px;margin:0 2px}
+table.sum{border-collapse:collapse;width:100%;text-align:center}.sum th{background:#00b5c8;color:#fff}.sum th,.sum td{border:1px solid var(--line);padding:10px}
+#paused{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.sp{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#grid .sp{display:block;margin:auto;width:14px;height:14px}
+.solbar{justify-content:flex-start}
+.solbar .sp{width:26px;height:26px}
+.marks{border-left:1px solid var(--line);margin-left:12px;padding-left:12px}
+.solbar ~ #text label{border:0;margin:6px 0}
+.solbar ~ #text label.right,.solbar ~ #text label.wrong{background:#27ae60;color:#fff;border-radius:0}
+.solbar ~ #text label.wrong{background:#c0392b}
+.mk{width:18px;flex:none;font-weight:700}
+.first{margin-left:auto;background:#eafaf1;color:#16834a;border-radius:4px;padding:0 10px;font-size:13px;white-space:nowrap}
+</style>
+<dialog id="pz"><p>Are you sure you want to pause the test?</p><button id="no">No</button> <button class="go" id="stop">Yes</button></dialog>
+<div id="paused" hidden><h2>Test paused</h2><button class="go" id="resume">Resume test</button></div>
+<script>
+// Pause, submit summary and speed indicators
+let left = 0;
+tick = function () {
+  if (done) return;
+  const l = Math.max(0, Math.round((end - Date.now()) / 1000));
+  $('time').innerHTML = 'Time Left ' + [l / 3600, l / 60 % 60, l % 60].map(v => `<span class="tb">${pad(v)}</span>`).join(':');
+  if (!l) { $('pz').close(); finish(); }
+};
+$('pause').onclick = () => $('pz').showModal();
+$('no').onclick = () => $('pz').close();
+$('stop').onclick = () => { $('pz').close(); if (done) return; left = end - Date.now(); end = 0; $('paused').hidden = false; };
+$('resume').onclick = () => { end = Date.now() + left; $('paused').hidden = true; tick(); };
+
+$('yes').textContent = 'Submit';
+$('sub').onclick = () => {
+  const n = f => Q.filter(f).length;
+  const head = ['Section', 'No. of questions', 'Answered', 'Not Answered', 'Marked for Review', 'Not Visited'];
+  const row = ['Test', Q.length, n(q => q.saved !== null), n(q => q.seen && q.saved === null && !q.mk), n(q => q.mk), n(q => !q.seen)];
+  show(`<h3>Submit your test</h3><div style="overflow:auto"><table class="sum"><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr><tr>${row.map(x => `<td>${x}</td>`).join('')}</tr></table></div>`, true);
+};
+
+// Seconds per question: Superfast up to 20, On Time up to 40, Slow above 40
+const face = (color, mouth) => `<svg class="sp" viewBox="0 0 24 24" style="color:${color}"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 2v4M19 6l1.5 1.5M9 12h.1M15 12h.1${mouth}"/></svg>`;
+const speeds = {
+  fast: ['Superfast', face('#16834a', 'M8.500 16q3.500 4 7 0z')],
+  ontime: ['On Time', face('#16834a', 'M9 16q3 3 6 0')],
+  slow: ['Slow', face('#c0392b', 'M9 18q3-3 6 0')],
+  wrong: ['On Time but not Correct', face('currentColor', 'M9 17h6')]
+};
+function speed(q) {
+  if (q.saved === null) return null;
+  if (q.sec > 40) return speeds.slow;
+  if (q.saved !== q.k) return speeds.wrong;
+  return q.sec <= 20 ? speeds.fast : speeds.ontime;
+}
+const oldResults = results;
+results = function () {
+  oldResults();
+  $('pause').hidden = true;
+};
+// Solutions start with nothing selected. Picking an option reveals the answer.
+review = function () {
+  const q = Q[c], r = res(q), sp = speed(q);
+  const pick = again ? q.re : q.saved, shown = !again || q.re != null;
+  const badge = { a: ['Correct', 'var(--ok)'], n: ['Incorrect', 'var(--no)'], u: ['Unattempted', '#777'] }[r];
+  const options = q.o.map((o, i) => {
+    const cls = !shown ? '' : i === q.k ? 'right' : i === pick ? 'wrong' : '';
+    const mark = !shown ? '' : `<span class="mk">${cls === 'right' ? '✓' : cls === 'wrong' ? '↺' : ''}</span>`;
+    const first = shown && i === q.saved ? '<span class="first">Your first attempt</span>' : '';
+    const radio = shown ? '' : `<input type="radio" name="o" onchange="Q[c].re=${i};draw()">`;
+    return `<label class="${cls}">${radio}${mark}<span>${o}</span>${first}</label>`;
+  }).join('');
+  $('q').innerHTML = `<div class="bar solbar"><b>Question No. ${c + 1}</b><span class="tag" style="background:${badge[1]}">${badge[0]}</span>${sp ? `<span title="${sp[0]}" aria-label="${sp[0]}">${sp[1]}</span>` : ''}<span>You: ${pad(q.sec / 60)}:${pad(q.sec % 60)}<span class="marks">Marks <span class="tag" style="background:var(--ok)">${C.positive}</span></span></span></div><div id="text"><p>${q.t}</p>${options}${shown ? why(q) : ''}</div>`;
+  $('prev').disabled = c === 0;
+  $('next').disabled = c === Q.length - 1;
+  results();
+};
+tick();
+</script>
+</body>
+
+</html>

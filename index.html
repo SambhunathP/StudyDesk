@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StudyDesk — Mock Test Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="brand">Study<span>Desk</span></div>
+        <div class="status"><span class="dot" id="cloudDot"></span><span id="cloudStatus">Logged out</span></div>
+        <div><button class="primary" id="authBtn">Login</button></div>
+    </header>
+    <main>
+        <section id="homeView">
+            <div class="top">
+                <div>
+                    <h1>My subjects</h1>
+                    <p class="sub">Add a subject, then load questions into it.</p>
+                </div><button class="primary" id="addSubjectBtn">＋ Add subject</button>
+            </div>
+            <div class="cards" id="subjectCards"></div>
+        </section>
+        <section id="subjectView" class="hidden">
+            <button class="back" id="backHome">← All subjects</button>
+            <div class="top">
+                <div>
+                    <div class="eyebrow">Subject library</div>
+                    <h1 id="subjectTitle"></h1>
+                    <p class="sub" id="subjectSub"></p>
+                </div>
+                <div class="actions"><button class="danger" id="deleteSubjectBtn">Delete subject</button><button
+                        id="renameSubjectBtn">Edit subject</button><button class="primary" id="addTestBtn">Load
+                        questions</button></div>
+            </div>
+            <div class="section-head">
+                <h2>Tests</h2><span class="hint" id="subjectTestCount"></span>
+            </div>
+            <div class="test-list" id="testList"></div>
+        </section>
+    </main>
+    <div id="modal" class="modal hidden">
+        <div class="modalbox">
+            <div class="modalhead">
+                <h2 id="modalTitle">Add subject</h2><button id="modalClose">✕</button>
+            </div>
+            <div id="modalBody"></div>
+            <div class="modalfoot"><button id="modalCancel">Cancel</button><button class="primary"
+                    id="modalSave">Save</button></div>
+        </div>
+    </div>
+    <div id="exam" class="hidden">
+        <header>
+            <div class="brand" id="examTitle">Mock test</div>
+            <div class="status" style="display:flex"><b id="examTimer">90:00</b></div><button id="submitExam"
+                class="primary">Submit test</button>
+        </header>
+        <div class="examwrap">
+            <div class="questionbox" id="questionBox"></div>
+            <div class="palettebox"><b>Question palette</b>
+                <div class="hint" style="margin-top:5px">Green: answered · Purple: review</div>
+                <div class="palette" id="examPalette"></div>
+                <div class="hint" id="examProgress" style="margin-top:13px"></div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
