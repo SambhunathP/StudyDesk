@@ -517,7 +517,7 @@ Solution: Why B is correct (optional)"></textarea>
         function why(q) { return `<div class="sol"><h3>Solution</h3><p>The correct answer is <b>${q.o[q.k]}</b>.</p>${q.ex ? `<p>${q.ex}</p>` : ''}</div>` }
         function review() {
             const q = Q[c], pick = again ? q.re : q.saved, shown = !again || q.re != null, r = res(q);
-            $('q').innerHTML = `<div class="bar"><b>Question No. ${c + 1}</b>${again ? '' : `<span class="tag" style="background:${r == 'a' ? 'var(--ok)' : r == 'n' ? 'var(--no)' : '#777'}">${{ a: 'Correct', n: 'Incorrect', u: 'Unattempted' }[r]}</span>`}<span>You: ${pad(q.sec / 60)}:${pad(q.sec % 60)} &nbsp;Marks ${C.positive}</span></div><div id="text"><p>${q.t}</p>${q.o.map((o, i) => `<label class="${shown && i == q.k ? 'right' : shown && i === pick ? 'wrong' : ''}"><input type="radio" name="o" ${pick === i ? 'checked' : ''} ${again && q.re == null ? '' : 'disabled'} onchange="Q[c].re=${i};draw()">${o}${shown && i == q.k ? ' ✓' : shown && i === pick ? ' ✗' : ''}</label>`).join('')}${shown ? why(q) : ''}</div>`;
+            $('q').innerHTML = `<div class="bar"><b>Question No. ${c + 1}</b>${again ? '' : `<span class="tag" style="background:${r == 'a' ? 'var(--ok)' : r == 'n' ? 'var(--no)' : '#777'}">${{ a: 'Correct', n: 'Incorrect', u: 'Unattempted' }[r]}</span>`}<span>You: ${q.sec === null ? '—' : pad(q.sec / 60) + ':' + pad(q.sec % 60)} &nbsp;Marks ${C.positive}</span></div><div id="text"><p>${q.t}</p>${q.o.map((o, i) => `<label class="${shown && i == q.k ? 'right' : shown && i === pick ? 'wrong' : ''}"><input type="radio" name="o" ${pick === i ? 'checked' : ''} ${again && q.re == null ? '' : 'disabled'} onchange="Q[c].re=${i};draw()">${o}${shown && i == q.k ? ' ✓' : shown && i === pick ? ' ✗' : ''}</label>`).join('')}${shown ? why(q) : ''}</div>`;
             $('prev').disabled = c == 0; $('next').disabled = c == Q.length - 1; results()
         }
         function results() {
@@ -526,7 +526,7 @@ Solution: Why B is correct (optional)"></textarea>
         }
         function summary() { show(`<h3>Score: ${(count('a') * C.positive - count('n') * C.negative).toFixed(2)} / ${+(Q.length * C.positive).toFixed(2)}</h3><p>Correct: ${count('a')}. Incorrect: ${count('n')}. Unattempted: ${count('u')}.</p><p><button class="go" onclick="location.reload()">Retake test</button></p>`) }
         function finish() {
-            done = true; parent.postMessage({ studydesk: true, answers: Q.map(q => q.saved), minutes: Math.round((C.duration * 60000 - Math.max(0, end - Date.now())) / 60000) }, '*'); $('dlg').close(); c = 0;
+            done = true; C.review || parent.postMessage({ studydesk: true, times: Q.map(q => q.sec), answers: Q.map(q => q.saved), minutes: Math.round((C.duration * 60000 - Math.max(0, end - Date.now())) / 60000) }, '*'); $('dlg').close(); c = 0;
             $('time').textContent = 'Solutions'; $('sub').hidden = true; $('help').textContent = 'Summary'; $('help').onclick = summary;
             document.querySelector('.foot').innerHTML = '<button id="prev">Previous</button><label><input type="checkbox" id="re"> Re-attempt questions</label><button id="next">Next</button>';
             $('prev').onclick = () => go(c - 1); $('next').onclick = () => go(c + 1);
@@ -565,6 +565,9 @@ table.sum{border-collapse:collapse;width:100%;text-align:center}.sum th{backgrou
 .solbar ~ #text label.wrong{background:#c0392b}
 .mk{width:18px;flex:none;font-weight:700}
 .first{margin-left:auto;background:#eafaf1;color:#16834a;border-radius:4px;padding:0 10px;font-size:13px;white-space:nowrap}
+#filters{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px}
+#filters button{padding:5px 10px;font-size:13px}
+#grid [hidden],.analysis [onclick="location.reload()"]{display:none!important}
 </style>
 <dialog id="pz"><p>Are you sure you want to pause the test?</p><button id="no">No</button> <button class="go" id="stop">Yes</button></dialog>
 <div id="paused" hidden><h2>Test paused</h2><button class="go" id="resume">Resume test</button></div>
@@ -599,7 +602,7 @@ const speeds = {
   wrong: ['On Time but not Correct', face('currentColor', 'M9 17h6')]
 };
 function speed(q) {
-  if (q.saved === null) return null;
+  if (q.saved === null || q.sec === null) return null;
   if (q.sec > 40) return speeds.slow;
   if (q.saved !== q.k) return speeds.wrong;
   return q.sec <= 20 ? speeds.fast : speeds.ontime;
@@ -626,7 +629,42 @@ review = function () {
   $('next').disabled = c === Q.length - 1;
   results();
 };
-tick();
+// Filter the answers by result. Previous and Next follow the chosen filter.
+let filter = 'all';
+const plainResults = results;
+const matches = i => filter === 'all' || res(Q[i]) === filter;
+const near = step => { for (let i = c + step; i >= 0 && i < Q.length; i += step) if (matches(i)) return i; return null; };
+results = function () {
+  plainResults();
+  if (!$('filters')) {
+    $('grid').insertAdjacentHTML('beforebegin', '<div id="filters"></div>');
+    [['all', 'All'], ['a', 'Correct'], ['n', 'Incorrect'], ['u', 'Unattempted']].forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.dataset.key = key;
+      b.onclick = () => {
+        const first = Q.findIndex(q => key === 'all' || res(q) === key);
+        if (first < 0) return show(`<p>No ${label.toLowerCase()} questions.</p>`);
+        filter = key;
+        if (matches(c)) results(); else go(first);
+      };
+      $('filters').append(b);
+    });
+  }
+  [...$('filters').children].forEach(b => b.classList.toggle('go', b.dataset.key === filter));
+  [...$('grid').children].forEach((b, i) => b.hidden = !matches(i));
+  [['prev', -1], ['next', 1]].forEach(([id, step]) => {
+    $(id).disabled = near(step) === null;
+    $(id).onclick = () => go(near(step));
+  });
+};
+
+// Opened from History: show the saved attempt instead of starting a new test
+if (C.review) {
+  document.body.classList.add('analysis');
+  Q.forEach((q, i) => { q.saved = C.review.answers[i]; q.sec = C.review.times ? C.review.times[i] : null; q.seen = true; });
+  finish();
+} else tick();
 </script>
 </body>
 
